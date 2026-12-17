@@ -1,30 +1,22 @@
-#!/usr/bin/env bash
-set -euo pipefail
+#!/bin/sh
+set -eu
 
-DIR="$HOME/Pictures/Screenshots"
-mkdir -p "$DIR"
+region=$(slurp) || exit 0
+[ -n "$region" ] || exit 0
 
-FILE="$DIR/Screenshot_$(date '+%Y-%m-%d_%H-%M-%S').png"
+pictures=
+if command -v xdg-user-dir >/dev/null 2>&1; then
+    pictures=$(xdg-user-dir PICTURES) || pictures=
+fi
+directory="${pictures:-$HOME/Pictures}/Screenshots"
+mkdir -p "$directory"
+file=$(mktemp "$directory/$(date +%F_%H-%M-%S)-XXXXXX.png")
 
-case "${1:-region}" in
-    region)
-        geometry="$(slurp)" || exit 0
-        grim -g "$geometry" "$FILE"
-        ;;
+if ! grim -g "$region" "$file"; then
+    rm -f "$file"
+    exit 1
+fi
 
-    full)
-        grim "$FILE"
-        ;;
-
-    *)
-        printf 'Usage: %s {region|full}\n' "$0" >&2
-        exit 2
-        ;;
-esac
-
-wl-copy < "$FILE"
-
-notify-send \
-    -a Screenshot \
-    "Screenshot captured" \
-    "$(basename "$FILE") — saved + copied to clipboard"
+if command -v wl-copy >/dev/null 2>&1; then
+    wl-copy --type image/png < "$file"
+fi

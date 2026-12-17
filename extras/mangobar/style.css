@@ -1,0 +1,74 @@
+@define-color base #12140d;
+@define-color surface #272c1e;
+@define-color text #e3e3d7;
+@define-color accent #c9e48c;
+@define-color muted #acb39d;
+@define-color red #ffb4ab;
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 10px;
+    background-color: @base;
+    color: @text;
+    padding: 0 6px;
+    margin: 0;
+    border-radius: 0;
+}
+
+#bar, #bar.sel {
+    background-color: @base;
+    padding: 0;
+}
+
+#custom-launcher, #custom-media, #custom-layout, #custom-notifications, #custom-lock {
+    color: @accent;
+    padding: 0 8px;
+}
+
+#tags, #tags.empty {
+    color: @muted;
+    min-width: 23px;
+    padding: 0 4px;
+}
+
+#tags.occupied {
+    color: @text;
+}
+
+#tags.active, #overview {
+    background-color: @surface;
+    color: @accent;
+    font-weight: bold;
+}
+
+#tags:hover {
+    color: @accent;
+}
+
+#tags.urgent {
+    color: @red;
+    font-weight: bold;
+}
+
+#title {
+    color: @text;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 0 36px 0 12px;
+}
+
+#cpu, #mem {
+    color: @muted;
+}
+
+#brightness, #volume, #custom-mic {
+    background-color: @surface;
+    color: @accent;
+    padding: 0 9px;
+}
+
+#clock {
+    color: @accent;
+    font-weight: bold;
+    padding: 0 9px;
+}

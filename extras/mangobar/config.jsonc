@@ -1,0 +1,143 @@
+{
+    "layer": "top",
+    "height": 18,
+    "sys-interval": 2,
+    "modules-left": [
+        "custom/launcher",
+        "workspaces",
+        "custom/media",
+        "hideclients"
+    ],
+    "modules-center": [
+        "window"
+    ],
+    "modules-right": [
+        "cpu",
+        "memory",
+        "backlight",
+        "pulseaudio",
+        "custom/mic",
+        "battery",
+        "clock#time",
+        "tray",
+        "custom/layout",
+        "custom/notifications",
+        "custom/lock"
+    ],
+    "custom/launcher": {
+        "format": "󰀻",
+        "on-click": "vicinae vicinae://launch/applications?toggle=true"
+    },
+    "workspaces": {
+        "hide-empty": true,
+        "pinned": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "overview-label": "OVERVIEW",
+        "on-click": "activate",
+        "on-click-right": "toggle",
+        "scroll-interval": 100,
+        "on-scroll-up": "mmsg dispatch viewtoleft_have_client",
+        "on-scroll-down": "mmsg dispatch viewtoright_have_client"
+    },
+    "custom/layout": {
+        "format": "{}",
+        "exec": "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/mango/scripts/layout.sh\" label",
+        "interval": 1,
+        "on-click": "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/mango/scripts/layout.sh\"",
+        "on-click-right": "mmsg dispatch toggleoverview"
+    },
+    "window": {
+        "max-length": 240,
+        "format": "{}",
+        "on-click": "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/mango/scripts/screenshot.sh\""
+    },
+    "hideclients": {
+        "format": " {}"
+    },
+    "cpu": {
+        "format": " {load}%"
+    },
+    "memory": {
+        "format": "󰍛 {}%",
+        "interval": 5
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}% {bt}",
+        "format-muted": "󰖁 Muted",
+        "icons": [
+            "󰕿",
+            "󰖀",
+            "󰕾"
+        ],
+        "icon-bluetooth": "󰂯",
+        "scroll-step": 5,
+        "max-volume": 100,
+        "on-click": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/mango/scripts/volume-popup.py\"",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+    "battery": {
+        "format": "{icon} {percent}% {ac}",
+        "icons": [
+            "󰂎",
+            "󰁺",
+            "󰁻",
+            "󰁼",
+            "󰁽",
+            "󰁾",
+            "󰁿",
+            "󰂀",
+            "󰂁",
+            "󰂂",
+            "󰁹"
+        ],
+        "icon-ac": "󰚥"
+    },
+    "clock#time": {
+        "format": "%H:%M",
+        "format-alt": "%a %d %b"
+    },
+    "tray": {
+        "icon-size": 11,
+        "spacing": 5
+    },
+    "custom/notifications": {
+        "format": "󰂚 {}",
+        "exec": "swaync-client --skip-wait --count 2>/dev/null || printf '–'",
+        "interval": 3,
+        "on-click": "swaync-client --skip-wait --toggle-panel",
+        "on-click-right": "swaync-client --skip-wait --toggle-dnd"
+    },
+    "custom/lock": {
+        "format": "󰌾",
+        "on-click": "swaylock -f -c 101624 -i \"${XDG_CONFIG_HOME:-$HOME/.config}/mango/starwars.png\" -s fill"
+    },
+    "backlight": {
+        "device": "intel_backlight",
+        "format": "{icon} {percent}%",
+        "icons": [
+            "󰃞",
+            "󰃟",
+            "󰃠"
+        ],
+        "scroll-step": 5
+    },
+    "custom/mic": {
+        "format": "{}",
+        "exec": "case \"$(LC_ALL=C pactl get-source-mute @DEFAULT_SOURCE@ 2>/dev/null)\" in 'Mute: yes') printf '󰍭 Off';; 'Mute: no') printf '󰍬 Mic';; *) printf '󰍭 —';; esac",
+        "interval": 1,
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+    },
+    "custom/media": {
+        "format": "{}",
+        "exec": "case \"$(playerctl status 2>/dev/null)\" in Playing) printf '󰏤';; *) printf '󰐊';; esac",
+        "interval": 2,
+        "on-click": "playerctl play-pause",
+        "on-click-right": "playerctl next",
+        "on-click-middle": "playerctl previous"
+    }
+}

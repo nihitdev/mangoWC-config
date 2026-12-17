@@ -1,0 +1,82 @@
+# Personal Alacritty setup. Changes reload automatically.
+[general]
+live_config_reload = true
+
+[window]
+padding = { x = 14, y = 12 }
+dynamic_padding = true
+opacity = 0.60
+blur = true
+
+[font]
+size = 11.0
+normal = { family = "CaskaydiaCove Nerd Font", style = "Regular" }
+bold = { family = "CaskaydiaCove Nerd Font", style = "Bold" }
+italic = { family = "CaskaydiaCove Nerd Font", style = "Italic" }
+bold_italic = { family = "CaskaydiaCove Nerd Font", style = "Bold Italic" }
+
+[scrolling]
+history = 50000
+
+[cursor]
+style = { shape = "Beam", blinking = "Off" }
+unfocused_hollow = true
+thickness = 0.18
+
+# Cool dark palette to complement the current desktop colors.
+[colors.primary]
+background = "#12140d"
+foreground = "#e3e3d7"
+
+[colors.cursor]
+text = "#263500"
+cursor = "#b8cf84"
+
+[colors.selection]
+text = "#dee6c5"
+background = "#424a31"
+
+[colors.normal]
+black = "#1c1f26"
+red = "#ffb4ab"
+green = "#b5d6a0"
+yellow = "#e5cc92"
+blue = "#adc6ff"
+magenta = "#debcdf"
+cyan = "#a0d5dc"
+white = "#e2e2e9"
+
+[colors.bright]
+black = "#737782"
+red = "#ffd2cc"
+green = "#cee9bc"
+yellow = "#f4e1b7"
+blue = "#d8e2ff"
+magenta = "#fbd7fc"
+cyan = "#c4edf2"
+white = "#f4f4fb"
+
+[[keyboard.bindings]]
+key = "N"
+mods = "Control|Shift"
+action = "CreateNewWindow"
+
+[[keyboard.bindings]]
+key = "F"
+mods = "Control|Shift"
+action = "SearchForward"
+
+[[keyboard.bindings]]
+key = "Equals"
+mods = "Control"
+action = "IncreaseFontSize"
+
+[[keyboard.bindings]]
+key = "Minus"
+mods = "Control"
+action = "DecreaseFontSize"
+
+[[keyboard.bindings]]
+key = "Key0"
+mods = "Control"
+action = "ResetFontSize"

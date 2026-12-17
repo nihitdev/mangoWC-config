@@ -1,0 +1,17 @@
+/* Palette from the existing Rofi theme. */
+* {
+    background: #111318C7;
+    background-alt: #1E1F25E6;
+    foreground: #e2e2e9;
+    selected: #adc6ff;
+    active: #bfc6dc;
+    urgent: #ffb4ab;
+    muted: #8e9099;
+
+    bg: #111318E6;
+    card: #1E1F25CC;
+    card-hover: #282A2FDE;
+    text: #e2e2e9;
+    purple: #adc6ff;
+    cyan: #bfc6dc;
+}

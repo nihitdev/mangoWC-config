@@ -1,4 +1,3 @@
-/current-wallpaper
-/hyprlock.conf
-*.log
+*.before*
 __pycache__/
+*.pyc

@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+config="${XDG_CONFIG_HOME:-$HOME/.config}/mango/alacritty.toml"
+exec alacritty --config-file "$config" "$@"
